@@ -1,0 +1,101 @@
+/*
+===========================================
+GoNotB Password Strength
+===========================================
+*/
+
+export function calculatePasswordStrength(password){
+
+    let score = 0;
+
+    if(password.length >= 8){
+
+        score++;
+
+    }
+
+    if(password.length >= 12){
+
+        score++;
+
+    }
+
+    if(/[A-Z]/.test(password)){
+
+        score++;
+
+    }
+
+    if(/[a-z]/.test(password)){
+
+        score++;
+
+    }
+
+    if(/[0-9]/.test(password)){
+
+        score++;
+
+    }
+
+    if(/[^A-Za-z0-9]/.test(password)){
+
+        score++;
+
+    }
+
+    if(score <= 2){
+
+        return{
+
+            score,
+
+            label:"Weak",
+
+            color:"bg-red-500"
+
+        };
+
+    }
+
+    if(score <= 4){
+
+        return{
+
+            score,
+
+            label:"Medium",
+
+            color:"bg-yellow-500"
+
+        };
+
+    }
+
+    return{
+
+        score,
+
+        label:"Strong",
+
+        color:"bg-green-500"
+
+    };
+
+}
+
+export function getStrengthPercentage(score){
+
+    return Math.min(
+
+        100,
+
+        Math.round(
+
+            (score / 6) * 100
+
+        )
+
+    );
+
+}

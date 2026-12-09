@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>About — GoNotB</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="./src/styles/output.css">
+  <meta name="robots" content="noindex,nofollow">
+  <style>
+    :root {
+      --brand: #4f46e5;
+      --accent: #ec4899;
+    }
+    * { box-sizing: border-box; }
+    body {
+      padding: 0;
+      margin: 0;
+      background: linear-gradient(135deg, #030712 0%, #07111f 36%, #0d152d 100%);
+      color: #f8fafc;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(16px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #f8fafc;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(79,70,229,.28), rgba(6,182,212,.16));
+      border: 1px solid rgba(255,255,255,.15);
+    }
+    .brand-mark img {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+    }
+    .back-link {
+      color: #cbd5e1;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 220ms ease;
+    }
+    .back-link:hover {
+      color: #f8fafc;
+    }
+    main {
+      padding: 60px 0;
+      min-height: calc(100vh - 200px);
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 16px;
+      line-height: 1.1;
+    }
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 32px 0 16px;
+    }
+    p {
+      color: #cbd5e1;
+      line-height: 1.8;
+      margin: 0 0 16px;
+      font-size: 1.05rem;
+    }
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 32px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brand), #7c3aed, var(--accent));
+      color: white;
+      box-shadow: 0 18px 40px rgba(79, 70, 229, 0.25);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 22px 50px rgba(79, 70, 229, 0.35);
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.07);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.2);
+    }
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease;
+      box-shadow: 0 18px 40px rgba(37, 211, 102, 0.25);
+    }
+    .whatsapp-btn:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #20ba5a, #0f7965);
+      box-shadow: 0 22px 50px rgba(37, 211, 102, 0.35);
+    }
+    footer {
+      padding: 32px 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: #cbd5e1;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell nav-bar">
+      <a class="brand" href="index.html" aria-label="GoNotB home">
+        <span class="brand-mark">
+          <img src="./src/images/logo.webp" alt="GoNotB logo" loading="lazy" />
+        </span>
+        <span>GoNotB</span>
+      </a>
+      <a class="back-link" href="index.html">
+        <i class="fa-solid fa-arrow-left"></i> Back to home
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="shell">
+      <h1>About GoNotB</h1>
+      <p>GoNotB is an AI-powered study planner with notes, flashcards, Pomodoro timer, and productivity tools designed for students. We're building the most beautiful, intuitive workspace for learning.</p>
+
+      <h2>Our Mission</h2>
+      <p>We believe every student deserves a calm, organized space to learn, plan, and achieve. GoNotB removes friction from your study routine and keeps you focused on what matters: your growth.</p>
+
+      <h2>Get in Touch</h2>
+      <p>Have questions, feedback, or want to collaborate? Reach out to us anytime.</p>
+      <div class="cta-group">
+        <a class="whatsapp-btn" href="https://wa.me/254102498745?text=Hi%20GoNotB%20team%2C%20I%20would%20like%20to%20connect" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-whatsapp"></i> Message on WhatsApp
+        </a>
+        <a class="btn btn-secondary" href="blog.html">Read our resources</a>
+        <a class="btn btn-secondary" href="contact.html">Contact us</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="shell">
+      <p style="margin: 0;">&copy; 2026 GoNotB. All rights reserved.</p>
+    </div>
+  </footer>
+<script type="module" src="./src/utils/page-loader.js"></script>
+</body>
+</html>

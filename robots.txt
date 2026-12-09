@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard.html
+Disallow: /login.html
+Disallow: /signup.html
+Disallow: /src/
+Disallow: /netlify/
+Disallow: /404.html
+
+Sitemap: https://gonotb.netlify.app/sitemap.xml

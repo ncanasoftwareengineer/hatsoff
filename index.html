@@ -1,0 +1,1148 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2108983272820115"
+     crossorigin="anonymous"></script>
+  <title>GoNotB — Premium Study OS for Modern Learners</title>
+  <meta name="google-site-verification" content="s3n0G3-Qr4sxo4XftmsX2FNN6XUEuR5xmzKHmWw1Cxo" />
+  <meta
+    name="description"
+    content="GoNotB turns notes, tasks, PDFs, flashcards, and study sessions into one elegant workspace that helps students stay organized and focused."
+  />
+  <meta
+    name="keywords"
+    content="student productivity, notes app, flashcards, study planner, task manager, AI study tools"
+  />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="robots" content="index,follow" />
+  <meta property="og:title" content="GoNotB — Premium Study OS for Modern Learners" />
+  <meta
+    property="og:description"
+    content="Create a smarter study routine with notes, tasks, flashcards, analytics, and secure sync."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gonotb.netlify.app/" />
+  <meta property="og:image" content="https://gonotb.netlify.app/src/images/logo.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GoNotB — Premium Study OS" />
+  <meta name="twitter:description" content="Organize every class, deadline, and idea in one beautiful workspace." />
+  <meta name="twitter:image" content="https://gonotb.netlify.app/src/images/logo.webp" />
+  <link rel="canonical" href="https://gonotb.netlify.app/" />
+  <link rel="icon" type="image/webp" href="./src/images/logo.webp" />
+  <link rel="apple-touch-icon" href="./src/images/logo.webp" />
+  <link rel="stylesheet" href="./src/styles/platforms.css?v=1.0.11" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" as="style" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #050816;
+      --bg-soft: rgba(15, 23, 42, 0.72);
+      --panel: rgba(15, 23, 42, 0.74);
+      --panel-strong: rgba(17, 24, 39, 0.96);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --brand: #4f46e5;
+      --brand-2: #7c3aed;
+      --brand-3: #06b6d4;
+      --accent: #ec4899;
+      --success: #34d399;
+      --shadow: 0 30px 90px rgba(2, 6, 23, 0.45);
+      --radius: 28px;
+      --transition: 220ms ease;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(79, 70, 229, 0.28), transparent 24%),
+        radial-gradient(circle at 80% 20%, rgba(6, 182, 212, 0.14), transparent 20%),
+        radial-gradient(circle at bottom right, rgba(236, 72, 153, 0.18), transparent 24%),
+        linear-gradient(135deg, #030712 0%, #07111f 36%, #0d152d 100%);
+      overflow-x: hidden;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { font: inherit; }
+
+    .skip-link {
+      position: absolute;
+      top: -48px;
+      left: 16px;
+      z-index: 999;
+      background: white;
+      color: #111827;
+      padding: 12px 16px;
+      border-radius: 999px;
+      transition: top 180ms ease;
+    }
+    .skip-link:focus { top: 16px; }
+
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .glass {
+      background: var(--panel);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 16px 0;
+      transition: background 220ms ease, backdrop-filter 220ms ease, box-shadow 220ms ease;
+    }
+    .navbar.scrolled {
+      background: rgba(3, 7, 18, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 10px 40px rgba(2, 6, 23, 0.25);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(7, 12, 24, 0.6);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(79,70,229,.28), rgba(6,182,212,.16));
+      border: 1px solid rgba(255,255,255,.15);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.2);
+    }
+    .brand-mark img { width: 24px; height: 24px; border-radius: 8px; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: white; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), color var(--transition);
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brand), var(--brand-2), var(--accent));
+      color: white;
+      box-shadow: 0 18px 40px rgba(79, 70, 229, 0.25);
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.07);
+      color: white;
+      border-color: rgba(255,255,255,0.12);
+    }
+    .btn-subtle {
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--muted);
+      border-color: rgba(255,255,255,0.12);
+    }
+    .btn .ripple {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: rgba(255,255,255,0.28);
+      transform: scale(0);
+      animation: ripple 600ms ease-out;
+      pointer-events: none;
+    }
+
+    .hero {
+      padding: 56px 0 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(42px);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+    .hero::before {
+      width: 260px;
+      height: 260px;
+      background: rgba(79,70,229,.24);
+      left: -80px;
+      top: 50px;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    .hero::after {
+      width: 260px;
+      height: 260px;
+      background: rgba(6,182,212,.18);
+      right: -60px;
+      top: 120px;
+      animation: drift 14s ease-in-out infinite alternate-reverse;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+      min-height: calc(100vh - 140px);
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.13);
+      background: rgba(255,255,255,0.06);
+      color: #dbeafe;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+    .eyebrow .dot { width: 8px; height: 8px; border-radius: 999px; background: linear-gradient(135deg, var(--brand-3), var(--accent)); }
+
+    h1, h2, h3 { line-height: 1.05; letter-spacing: -0.03em; margin: 0; }
+    .hero h1 {
+      font-size: clamp(2.6rem, 5vw, 4.75rem);
+      font-weight: 800;
+      max-width: 760px;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #f8fafc 0%, #c7d2fe 20%, #67e8f9 55%, #f9a8d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientShift 5s ease infinite;
+      background-size: 200% 200%;
+    }
+
+    .hero p, .section p, .card p, .muted { color: var(--muted); line-height: 1.7; }
+    .hero .lead {
+      font-size: 1.08rem;
+      max-width: 620px;
+      margin-top: 20px;
+      color: #d7e1f0;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .mini-stat {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      min-width: 140px;
+    }
+    .mini-stat strong { display: block; font-size: 1.02rem; }
+    .mini-stat span { color: var(--muted); font-size: 0.82rem; }
+
+    .dashboard-card {
+      position: relative;
+      padding: 20px;
+      border-radius: 32px;
+      overflow: hidden;
+      animation: floatCard 7s ease-in-out infinite;
+    }
+    .dashboard-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.02));
+      pointer-events: none;
+    }
+    .dashboard-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .dot-row { display: flex; gap: 8px; }
+    .dot-row span { width: 10px; height: 10px; border-radius: 999px; background: rgba(255,255,255,0.2); }
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 14px;
+    }
+    .panel {
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(3, 7, 18, 0.6);
+      border: 1px solid rgba(255,255,255,0.09);
+      min-height: 140px;
+    }
+    .panel h4 { margin: 0 0 8px; font-size: 0.96rem; }
+    .task-list { display: grid; gap: 8px; margin-top: 10px; }
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      color: #e2e8f0;
+      font-size: 0.88rem;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: rgba(52, 211, 153, 0.16);
+      color: #bbf7d0;
+      border: 1px solid rgba(52,211,153,0.18);
+    }
+    .bar {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.09);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .bar > span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--brand), var(--brand-3), var(--accent));
+    }
+
+    section { padding: 44px 0 24px; position: relative; }
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    .section-heading h2 {
+      font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+    }
+    .badge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .badge-list span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #dbeafe;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .feature-card {
+      padding: 22px;
+      border-radius: 24px;
+      transition: transform 220ms ease, border-color 220ms ease, background 220ms ease;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+    }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(103, 232, 249, 0.36);
+      background: rgba(255,255,255,0.08);
+    }
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(79,70,229,.22), rgba(6,182,212,.16));
+      color: #dbeafe;
+      margin-bottom: 14px;
+      font-size: 1.1rem;
+    }
+
+    .why-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-top: 24px;
+    }
+    .why-panel {
+      padding: 28px;
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,0.09);
+      background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+    }
+    .check-list { display: grid; gap: 12px; margin-top: 18px; }
+    .check-list li {
+      display: flex;
+      gap: 10px;
+      color: #dbeafe;
+      list-style: none;
+    }
+    .check-list i { color: var(--success); margin-top: 3px; }
+
+    .testimonial-shell {
+      position: relative;
+      margin-top: 24px;
+      border-radius: 28px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      padding: 24px;
+      overflow: hidden;
+    }
+    .testimonial-card { display: none; gap: 18px; align-items: center; }
+    .testimonial-card.active { display: flex; }
+    .avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255,255,255,0.16);
+      flex-shrink: 0;
+    }
+    .stars { color: #fbbf24; letter-spacing: 1px; font-size: 0.95rem; }
+    .testimonial-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+    }
+    .dots { display: flex; gap: 8px; }
+    .dot-btn {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 0;
+      background: rgba(255,255,255,0.2);
+      cursor: pointer;
+      padding: 0;
+    }
+    .dot-btn.active { background: linear-gradient(90deg, var(--brand), var(--accent)); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(180px, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+      align-items: stretch;
+    }
+    .stat-card {
+      padding: 28px 26px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-width: 180px;
+      min-height: 120px;
+      text-align: center;
+      gap: 6px;
+    }
+    .stat-value {
+      font-size: clamp(1.6rem, 3.2vw, 2.6rem);
+      font-weight: 800;
+      margin: 0 0 8px 0;
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stat-card .muted {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.25;
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: normal;
+      hyphens: auto;
+      max-width: 100%;
+    }
+
+    @media (max-width: 1024px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(160px, 1fr)); }
+      .stat-card { min-height: 110px; padding: 22px; }
+      .stat-value { font-size: clamp(1.5rem, 3.6vw, 2.2rem); }
+    }
+    @media (max-width: 640px) {
+      .stats-grid { grid-template-columns: repeat(1, minmax(160px, 1fr)); }
+      .stat-card { min-height: auto; padding: 18px; }
+      .stat-card .muted { white-space: normal; overflow-wrap: anywhere; }
+      .stat-value { white-space: nowrap; }
+    }
+
+    /* Analytics view cards (app) - ensure five equal cards, prevent unnecessary wrapping */
+    .grid.md\:grid-cols-5 {
+      grid-template-columns: repeat(5, minmax(140px, 1fr)) !important;
+      gap: 18px !important;
+      align-items: stretch;
+    }
+    .grid.md\:grid-cols-5 > .bg-white,
+    .grid.md\:grid-cols-5 > .dark\:bg-slate-900 {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 1.25rem;
+      min-width: 140px;
+      min-height: 110px;
+      gap: 8px;
+    }
+    .grid.md\:grid-cols-5 > .bg-white > div:first-child,
+    .grid.md\:grid-cols-5 > .dark\:bg-slate-900 > div:first-child {
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.15;
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: normal;
+      hyphens: auto;
+      max-width: 100%;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    .grid.md\:grid-cols-5 > .bg-white .text-4xl,
+    .grid.md\:grid-cols-5 > .dark\:bg-slate-900 .text-4xl {
+      font-size: 2.2rem !important;
+      font-weight: 800 !important;
+      line-height: 1 !important;
+    }
+    @media (max-width: 1024px) {
+      .grid.md\:grid-cols-5 { grid-template-columns: repeat(2, minmax(140px, 1fr)) !important; }
+    }
+    @media (max-width: 640px) {
+      .grid.md\:grid-cols-5 { grid-template-columns: repeat(1, minmax(140px, 1fr)) !important; }
+      .grid.md\:grid-cols-5 > .bg-white > div:first-child,
+      .grid.md\:grid-cols-5 > .dark\:bg-slate-900 > div:first-child {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+    }
+
+    .faq-list { display: grid; gap: 12px; margin-top: 18px; }
+    .faq-item {
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      overflow: hidden;
+    }
+    .faq-question {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 20px;
+      background: transparent;
+      border: 0;
+      color: white;
+      text-align: left;
+      cursor: pointer;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 20px;
+      color: var(--muted);
+      transition: max-height 220ms ease, padding 220ms ease;
+    }
+    .faq-item.open .faq-answer { max-height: 140px; padding: 0 20px 18px; }
+
+    .cta-section {
+      margin: 50px 0 24px;
+      padding: 38px;
+      border-radius: 34px;
+      background: linear-gradient(135deg, rgba(79,70,229,.95), rgba(6,182,212,.85), rgba(236,72,153,.95));
+      box-shadow: 0 28px 80px rgba(79,70,229,.22);
+      text-align: center;
+    }
+    .cta-section h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+    .cta-section p { color: rgba(255,255,255,.9); max-width: 700px; margin: 12px auto 0; }
+    .cta-section .btn { margin-top: 24px; background: white; color: #111827; }
+
+    footer {
+      padding: 22px 0 42px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .socials { display: flex; gap: 12px; }
+    .socials a {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: background 220ms ease, border-color 220ms ease, transform 220ms ease;
+    }
+    .socials a:hover {
+      background: linear-gradient(135deg, var(--brand), var(--accent));
+      border-color: var(--brand-3);
+      transform: translateY(-3px);
+    }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 650ms ease, transform 650ms ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @keyframes ripple {
+      from { transform: scale(0); opacity: 0.7; }
+      to { transform: scale(2.5); opacity: 0; }
+    }
+    @keyframes drift {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(16px, -24px, 0); }
+    }
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .why-section, .feature-grid, .stats-grid { grid-template-columns: 1fr 1fr; }
+      .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-grid { min-height: auto; }
+      .dashboard-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .hero-grid, .why-section, .stats-grid, .feature-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 26px; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .testimonial-card.active { flex-direction: column; align-items: start; }
+      .cta-section { padding: 28px 20px; }
+      .nav-wrap { border-radius: 24px; flex-wrap: wrap; gap: 10px 16px; }
+      .nav-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <noscript role="alert" class="sr-only">JavaScript is required to use GoNotB. Please enable JavaScript in your browser settings.</noscript>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="navbar" id="top" role="banner">
+    <div class="shell">
+      <nav class="nav-wrap" aria-label="Primary navigation">
+        <a class="brand" href="#top" aria-label="GoNotB home">
+          <span class="brand-mark">
+            <img src="./src/images/logo.webp" alt="GoNotB logo" loading="lazy" />
+          </span>
+          <span>GoNotB</span>
+        </a>
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="blog.html">Blog</a>
+          <a href="about.html">About</a>
+          <a href="#platforms">Our Platforms</a>
+          <a href="contact.html">Contact</a>
+          <a href="#faq">FAQ</a>
+          <a class="btn btn-subtle" href="login.html">Login</a>
+          <a class="btn btn-primary" href="signup.html">Get Started Free</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" role="main" aria-label="Homepage">
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div class="reveal">
+          <div class="eyebrow"><span class="dot"></span> Premium workspace for students, creators, and lifelong learners</div>
+          <h1 class="gradient-text">Stop Planning. Start Finishing.</h1>
+          <p class="lead">GoNotB transforms scattered notes, tasks, PDFs, flashcards, and study sessions into one intelligent workspace that helps you stay organized, focused, and productive every day.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="signup.html">Start Free</a>
+            <a class="btn btn-secondary" href="how-it-works.html">How it works</a>
+          </div>
+          <div class="stats-row">
+            <div class="mini-stat"><strong>10k+</strong><span>notes created</span></div>
+            <div class="mini-stat"><strong>99.9%</strong><span>uptime</span></div>
+            <div class="mini-stat"><strong>4.9/5</strong><span>student rating</span></div>
+          </div>
+        </div>
+
+        <div class="dashboard-card glass reveal" aria-label="GoNotB dashboard preview">
+          <div class="dashboard-top">
+            <div class="dot-row" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="pill">Live sync • Secure</span>
+          </div>
+          <div class="dashboard-grid">
+            <div class="panel">
+              <h4>Today’s flow</h4>
+              <div class="task-list">
+                <div class="task-item"><span>Biology review</span><span class="pill">75%</span></div>
+                <div class="task-item"><span>Submit essay draft</span><span class="pill">Due 6PM</span></div>
+                <div class="task-item"><span>Flashcards sprint</span><span class="pill">12 cards</span></div>
+              </div>
+            </div>
+            <div class="panel">
+              <h4>Study pulse</h4>
+              <div class="bar"><span style="width: 82%"></span></div>
+              <div class="bar"><span style="width: 68%"></span></div>
+              <div class="bar"><span style="width: 91%"></span></div>
+            </div>
+            <div class="panel">
+              <h4>Notes</h4>
+              <p class="muted">AI summaries, collapsible outlines, and instant retrieval.</p>
+            </div>
+            <div class="panel">
+              <h4>Calendar</h4>
+              <p class="muted">Balanced deadlines, study blocks, and quiet-focus time.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="shell">
+        <div class="glass" style="padding:24px 26px; border-radius:26px;">
+          <p style="margin:0; text-align:center; color:#cbd5e1; font-size:1rem;">Built for students, creators, and lifelong learners.</p>
+          <div class="badge-list" style="justify-content:center;">
+            <span><i class="fa-solid fa-shield-check"></i> Secure Cloud Storage</span>
+            <span><i class="fa-solid fa-robot"></i> AI Ready</span>
+            <span><i class="fa-solid fa-mobile-screen"></i> Mobile Friendly</span>
+            <span><i class="fa-solid fa-bolt"></i> Fast Sync</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="reveal">
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <h2>Everything you need to stay ahead.</h2>
+            <p class="muted" style="margin-top:8px; max-width:690px;">From notes to deadlines, every feature is designed to feel fast, calm, and beautifully organized.</p>
+          </div>
+          <a class="btn btn-secondary" href="signup.html">Create Free Account</a>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-brain"></i></div>
+            <h3>Smart Notes</h3>
+            <p>Capture ideas in seconds and keep every thought connected with AI summaries.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-list-check"></i></div>
+            <h3>Powerful Tasks</h3>
+            <p>Turn deadlines into focused plans with priorities, reminders, and recurring routines.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-clone"></i></div>
+            <h3>Flashcards</h3>
+            <p>Build revision sets in minutes and study with spaced repetition that sticks.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-file-pdf"></i></div>
+            <h3>PDF & OCR Import</h3>
+            <p>Bring lecture slides, readings, and documents into one searchable workspace.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-calendar-days"></i></div>
+            <h3>Calendar Planning</h3>
+            <p>Balance study blocks, exams, and deadlines in a calm weekly view.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-cloud"></i></div>
+            <h3>Secure Sync</h3>
+            <p>Your work is protected and available wherever you need it, across devices.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <h3>Progress Tracking</h3>
+            <p>See how your focus, habits, and results evolve over time with beautiful analytics.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-table-columns"></i></div>
+            <h3>Beautiful Dashboard</h3>
+            <p>Get an at-a-glance view of your week, goals, and momentum without friction.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="why" class="reveal">
+      <div class="shell why-section">
+        <div class="why-panel">
+          <h2>Why GoNotB feels different.</h2>
+          <ul class="check-list">
+            <li><i class="fa-solid fa-circle-check"></i> Stay organized with one shared workspace for notes, tasks, and learning goals.</li>
+            <li><i class="fa-solid fa-circle-check"></i> Learn faster with connected flashcards, summaries, and revision flow.</li>
+            <li><i class="fa-solid fa-circle-check"></i> Never miss deadlines with smart planning and calm reminders.</li>
+            <li><i class="fa-solid fa-circle-check"></i> Keep everything together with secure cloud sync across all your devices.</li>
+          </ul>
+        </div>
+        <div class="glass" style="padding:24px; border-radius:30px;">
+          <div class="dashboard-grid" style="grid-template-columns:1fr;">
+            <div class="panel">
+              <h4>Weekly focus</h4>
+              <div class="bar"><span style="width: 84%"></span></div>
+              <p class="muted" style="margin-top:10px;">A clear view of what matters this week.</p>
+            </div>
+            <div class="panel">
+              <h4>Study streak</h4>
+              <p style="font-size:2rem; font-weight:700; margin:8px 0 4px;">18 days</p>
+              <p class="muted">Momentum built from small daily wins.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <h2>What students are saying.</h2>
+            <p class="muted" style="margin-top:8px;">Real reviews from people using GoNotB to simplify their study days.</p>
+          </div>
+        </div>
+        <div class="testimonial-shell">
+          <div class="testimonial-card active">
+            <img class="avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect width='100%25' height='100%25' fill='%230f172a'/%3E%3Ccircle cx='80' cy='58' r='34' fill='%2367e8f9'/%3E%3Cpath d='M34 132c10-26 36-40 46-40s36 14 46 40' fill='%23f472b6'/%3E%3C/svg%3E" alt="Amina, UCL" loading="lazy" />
+            <div>
+              <div class="stars">★★★★★</div>
+              <p style="margin:10px 0; font-size:1.05rem;">“GoNotB finally brought my notes, assignments, and revision into one calm place. I feel way less scattered and much more in control.”</p>
+              <strong>Amina R.</strong><br />
+              <span class="muted">UCL • Final year student</span>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <img class="avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect width='100%25' height='100%25' fill='%230f172a'/%3E%3Ccircle cx='80' cy='58' r='34' fill='%23f59e0b'/%3E%3Cpath d='M34 132c10-26 36-40 46-40s36 14 46 40' fill='%234f46e5'/%3E%3C/svg%3E" alt="Kai, Stanford" loading="lazy" />
+            <div>
+              <div class="stars">★★★★★</div>
+              <p style="margin:10px 0; font-size:1.05rem;">“The dashboard is so clean and the flashcards make revision feel effortless. I wish I had found it earlier.”</p>
+              <strong>Kai L.</strong><br />
+              <span class="muted">Stanford • Engineering student</span>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <img class="avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect width='100%25' height='100%25' fill='%230f172a'/%3E%3Ccircle cx='80' cy='58' r='34' fill='%2393c5fd'/%3E%3Cpath d='M34 132c10-26 36-40 46-40s36 14 46 40' fill='%2334d399'/%3E%3C/svg%3E" alt="Mila, Berkeley" loading="lazy" />
+            <div>
+              <div class="stars">★★★★★</div>
+              <p style="margin:10px 0; font-size:1.05rem;">“I love how everything feels premium but still simple. It’s become my favorite tool for staying on top of school.”</p>
+              <strong>Mila P.</strong><br />
+              <span class="muted">Berkeley • Design student</span>
+            </div>
+          </div>
+          <div class="testimonial-nav">
+            <div class="dots" role="tablist" aria-label="Testimonial navigation">
+              <button class="dot-btn active" aria-label="Show testimonial 1"></button>
+              <button class="dot-btn" aria-label="Show testimonial 2"></button>
+              <button class="dot-btn" aria-label="Show testimonial 3"></button>
+            </div>
+            <div class="muted">Loved by students across the globe</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="shell">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" data-count="10000">0</div>
+            <div class="muted">Notes Created</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" data-count="50000">0</div>
+            <div class="muted">Tasks Managed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" data-count="95">0</div>
+            <div class="muted">Productivity Improvement</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" data-count="99">0</div>
+            <div class="muted">Uptime</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="reveal">
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <h2>Frequently asked questions.</h2>
+            <p class="muted" style="margin-top:8px;">Answers to the questions students ask most often.</p>
+          </div>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button class="faq-question" type="button">Is GoNotB free?<span>▾</span></button>
+            <div class="faq-answer">Yes — it is completely free with no hidden charges.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button">Is my data secure?<span>▸</span></button>
+            <div class="faq-answer">Absolutely. Your workspace is protected with secure cloud storage and privacy-first design principles.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button">Can I use it on mobile?<span>▸</span></button>
+            <div class="faq-answer">Yes. GoNotB is built to feel smooth on desktop, tablet, and mobile so your study flow never stops.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button">Does it support PDFs?<span>▸</span></button>
+            <div class="faq-answer">Yes. You can import PDFs and use OCR-backed workflows to turn documents into searchable, organized notes.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button">More coming soon?<span>▸</span></button>
+            <div class="faq-answer">Yes. We’re continuously shipping enhancements for planning, memory tools, integrations, and deeper AI assistance.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="platforms" class="reveal" aria-labelledby="platforms-heading">
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <h2 id="platforms-heading">Explore Our Digital Platforms</h2>
+            <p class="muted" style="margin-top:8px; max-width:690px;">
+              Discover more ways to learn, get things done, and stay connected. Explore what each platform offers and choose the solution that fits your needs.
+            </p>
+          </div>
+        </div>
+        <div id="landing-platform-cards" class="platform-grid"></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="shell">
+        <div class="cta-section">
+          <h2>Ready to become more productive?</h2>
+          <p>Join thousands of students organizing their work smarter with GoNotB and build a routine that actually feels good.</p>
+          <a class="btn" href="signup.html">Create Free Account</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-row">
+      <div class="brand" style="font-size:.98rem;">
+        <span class="brand-mark"><img src="./src/images/logo.webp" alt="GoNotB logo" loading="lazy" /></span>
+        <span>© 2026 GoNotB</span>
+      </div>
+      <div class="footer-links">
+        <a href="blog.html">Resources</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="help-center.html">Help Center</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <section style="padding:32px 0; text-align:center; border-top:1px solid rgba(255,255,255,0.08);">
+    <div class="shell">
+      <p style="color:#cbd5e1; margin:0 0 20px; font-size:0.95rem;">Get in touch on WhatsApp</p>
+      <a href="https://wa.me/254102498745?text=Hi%20GoNotB%20team%2C%20I%20would%20like%20to%20know%20more%20about%20your%20service" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display:inline-flex; align-items:center; gap:10px; padding:14px 24px; border-radius:999px; background:linear-gradient(135deg, #25d366, #128c7e); color:white; text-decoration:none; font-weight:600; border:none; cursor:pointer; box-shadow:0 18px 40px rgba(37, 211, 102, 0.25); transition:transform 220ms ease, box-shadow 220ms ease;">
+        <i class="fa-brands fa-whatsapp"></i> Message us on WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <script>
+    const navbar = document.querySelector('.navbar');
+    const revealItems = document.querySelectorAll('.reveal');
+    const counters = document.querySelectorAll('[data-count]');
+    const faqItems = document.querySelectorAll('.faq-item');
+    const testimonialCards = document.querySelectorAll('.testimonial-card');
+    const dots = document.querySelectorAll('.dot-btn');
+
+    const onScroll = () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 18);
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    revealItems.forEach((item) => observer.observe(item));
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    document.querySelectorAll('.btn').forEach((btn) => {
+      btn.addEventListener('click', (event) => {
+        const ripple = document.createElement('span');
+        ripple.className = 'ripple';
+        const rect = btn.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height) * 1.15;
+        ripple.style.width = `${size}px`;
+        ripple.style.height = `${size}px`;
+        ripple.style.left = `${event.clientX - rect.left}px`;
+        ripple.style.top = `${event.clientY - rect.top}px`;
+        btn.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 650);
+      });
+    });
+
+    const animateCounters = () => {
+      counters.forEach((counter) => {
+        const target = Number(counter.getAttribute('data-count'));
+        const suffix = counter.textContent.includes('%') || counter.textContent.includes('+') ? counter.textContent.slice(-1) : '';
+        const duration = 1400;
+        const startTime = performance.now();
+        const update = (time) => {
+          const progress = Math.min((time - startTime) / duration, 1);
+          const value = Math.floor(progress * target);
+          counter.textContent = `${value}${target >= 1000 ? '+' : ''}${target === 99 ? '.9' : ''}`;
+          if (progress < 1) requestAnimationFrame(update);
+        };
+        requestAnimationFrame(update);
+      });
+    };
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCounters();
+          counterObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.5 });
+
+    counters.forEach((counter) => counterObserver.observe(counter));
+
+    faqItems.forEach((item) => {
+      const button = item.querySelector('.faq-question');
+      button.addEventListener('click', () => {
+        faqItems.forEach((faq) => {
+          if (faq !== item) faq.classList.remove('open');
+        });
+        item.classList.toggle('open');
+      });
+    });
+
+    let activeTestimonial = 0;
+    const showTestimonial = (index) => {
+      testimonialCards.forEach((card, cardIndex) => {
+        card.classList.toggle('active', cardIndex === index);
+      });
+      dots.forEach((dot, dotIndex) => dot.classList.toggle('active', dotIndex === index));
+    };
+
+    dots.forEach((dot, dotIndex) => {
+      dot.addEventListener('click', () => {
+        activeTestimonial = dotIndex;
+        showTestimonial(activeTestimonial);
+      });
+    });
+
+    setInterval(() => {
+      activeTestimonial = (activeTestimonial + 1) % testimonialCards.length;
+      showTestimonial(activeTestimonial);
+    }, 7000);
+  </script>
+  <script type="module">
+    import {
+      renderPlatformCards,
+      renderPlatformDirectoryBrand
+    } from "./src/components/platforms.js?v=1.0.11";
+
+    document.querySelector("#platforms .section-heading > div").insertAdjacentHTML(
+      "afterbegin",
+      `<div class="platform-directory-brand">${renderPlatformDirectoryBrand()}<span>GoNotB ecosystem</span></div>`
+    );
+    document.getElementById("landing-platform-cards").innerHTML = renderPlatformCards();
+  </script>
+  <script type="module" src="./src/utils/page-loader.js"></script>
+</body>
+</html>
